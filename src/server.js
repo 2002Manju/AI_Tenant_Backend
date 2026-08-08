@@ -7,6 +7,9 @@ import { query } from './db.js';
 import authRouter from './routes/auth.js';
 import agentsRouter from './routes/agents.js';
 import callIntelRouter from './routes/call_intel.js';
+import reactivateRouter from './routes/reactivate.js';
+import audienceSyncRouter from './routes/audience_sync.js';
+import networkViewRouter from './routes/network_view.js';
 import { verifyAuthContext, requireRole, enforceTenantScope } from './auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +35,9 @@ app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/agents/a1', agentsRouter);
 app.use('/api/v1/agents', agentsRouter);
 app.use('/api/v1/agents/a2', callIntelRouter);
+app.use('/api/v1/agents/a3', reactivateRouter);
+app.use('/api/v1/agents/a4', audienceSyncRouter);
+app.use('/api/v1/agents/a5', networkViewRouter);
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
