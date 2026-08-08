@@ -5,6 +5,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { query } from './db.js';
 import authRouter from './routes/auth.js';
+import agentsRouter from './routes/agents.js';
+import callIntelRouter from './routes/call_intel.js';
 import { verifyAuthContext, requireRole, enforceTenantScope } from './auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -15,7 +17,11 @@ dotenv.config({ path: path.join(__dirname, '../.env.local') });
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-user-role', 'x-tenant-id', 'x-api-key', '*']
+}));
 app.use(express.json());
 
 // Global Auth Context Extractor Middleware
@@ -23,6 +29,9 @@ app.use(verifyAuthContext);
 
 // Public Routes
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/agents/a1', agentsRouter);
+app.use('/api/v1/agents', agentsRouter);
+app.use('/api/v1/agents/a2', callIntelRouter);
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
