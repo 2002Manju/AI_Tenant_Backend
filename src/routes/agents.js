@@ -5,7 +5,7 @@ import { queryAgentA1 } from '../agents/a1/retrieval.js';
 const router = express.Router();
 
 // POST /api/v1/agents/a1/query - Grounded Q&A Assistant Endpoint
-router.post('/a1/query', async (req, res) => {
+router.post('/query', async (req, res) => {
   const { tenantId, query } = req.body || {};
 
   if (!query) {
