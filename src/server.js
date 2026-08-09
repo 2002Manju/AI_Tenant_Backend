@@ -10,6 +10,7 @@ import callIntelRouter from './routes/call_intel.js';
 import reactivateRouter from './routes/reactivate.js';
 import audienceSyncRouter from './routes/audience_sync.js';
 import networkViewRouter from './routes/network_view.js';
+import catalogRouter from './routes/catalog.js';
 import { verifyAuthContext, requireRole, enforceTenantScope } from './auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -38,6 +39,7 @@ app.use('/api/v1/agents/a2', callIntelRouter);
 app.use('/api/v1/agents/a3', reactivateRouter);
 app.use('/api/v1/agents/a4', audienceSyncRouter);
 app.use('/api/v1/agents/a5', networkViewRouter);
+app.use('/api/v1/tenants/:tenantId/catalog', catalogRouter);
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
